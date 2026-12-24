@@ -337,7 +337,10 @@ function openView(viewName) {
     dashboard: "Overview",
     assistant: "Learning assistant",
     subjects: "Subjects",
-    quiz: "Practice & quizzes"
+    quiz: "Practice & quizzes",
+    progress: "My Learning",
+    settings: "Settings",
+    profile: "Profile"
   };
 
   if (pageName) {
@@ -349,7 +352,7 @@ function openView(viewName) {
   if (backgroundEffects) {
     // Remove any existing view background class
     backgroundEffects.classList.remove('bg-dashboard', 'bg-assistant', 'bg-subjects', 'bg-quiz');
-    
+
     // Add the appropriate view background class
     if (viewName === 'dashboard') {
       backgroundEffects.classList.add('bg-dashboard');
@@ -764,16 +767,15 @@ const projectKnowledge = [
       "who created this", "who made this", "owner of educore"
     ],
     answer:
-      "EDUCORE was built by its core crew — Avinash, Shubham, Shoaib, Uday and Gagan."
+      "EDUCORE was built by Avinash."
   },
   {
     keywords: [
       "credits", "credit", "team", "crew", "contributors", "developers",
-      "who works on educore", "who is the team", "avinash", "shubham",
-      "shoaib", "uday", "gagan"
+      "who works on educore", "who is the team", "avinash"
     ],
     answer:
-      "The EDUCORE credits list five names: Avinash, Shubham, Shoaib, Uday and Gagan. You can open the full Credits panel from the sidebar or the footer."
+      "The EDUCORE credits list five names: Avinash. You can open the full Credits panel from the sidebar or the footer."
   },
   {
     keywords: [
@@ -781,7 +783,7 @@ const projectKnowledge = [
       "i made this site", "i created this website", "i designed this website"
     ],
     answer:
-      "Then big respect — the EDUCORE site credits go to Avinash, Shubham, Shoaib, Uday and Gagan."
+      "Then big respect — the EDUCORE site credits go to Avinash."
   },
   {
     keywords: [
@@ -871,7 +873,7 @@ const commonKnowledge = [
       "Why did the maths book look so sad? Because it had too many problems. ...I'll keep my day job."
   },
   {
-    keywords: ["motivate me", "motivation", "give up", "i cant do this", "im tired"],
+    keywords: ["motivate me", "motivation", "motivational", "give up", "i cant do this", "im tired"],
     answer:
       "You don't need a perfect day — you need one honest step. Pick the smallest useful thing (one formula, one paragraph, five questions), finish it, then decide what's next. Momentum beats mood."
   }
@@ -895,10 +897,7 @@ const responses = {
     {
       keywords: ["pythagoras", "pythagorean", "hypotenuse", "right angled triangle"],
       question: "What is the Pythagoras theorem?",
-      answer:
-        "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.\n\na² + b² = c²\n\nExample: if a = 3 and b = 4, then c² = 9 + 16 = 25, so c = 5."
-    },
-    {
+          {
       keywords: ["identity", "identities", "algebraic identity", "a plus b whole square", "a minus b whole square"],
       question: "Tell me an algebraic identity.",
       answer:
@@ -977,13 +976,13 @@ const responses = {
         "Remainder theorem: if p(x) is divided by (x - a), the remainder is p(a).\n\nFactor theorem: (x - a) is a factor of p(x) exactly when p(a) = 0.\n\nExample: p(x) = x² - 4, p(2) = 0, so (x - 2) is a factor."
     },
     {
-      keywords: ["algebra", "algebraic expression", "variable", "coefficient", "constant term"],
+      keywords: ["algebra", "algebraic", "algebraic expression", "variable", "coefficient", "constant term"],
       question: "What is algebra?",
       answer:
         "Algebra uses letters (variables) to represent unknown numbers and express patterns.\n\nIn 5x + 3:\n• 5 is the coefficient\n• x is the variable\n• 3 is the constant\n\nExpressions can be simplified, factorised or solved when they contain an equals sign."
     },
 
-    // NEW: Class 9 Maths extra topics
+    // Additional Class 9 Maths topics
     {
       keywords: ["linear equations in two variables", "two variables", "x y equation", "graph of linear equation"],
       question: "What is a linear equation in two variables?",
@@ -1086,15 +1085,11 @@ const responses = {
       answer:
         "Gen Z slang quick guide:\n\n• **No cap** — ‘for real’, not lying. Example: ‘That's no cap, fire.’\n• **Cap** — a lie / exaggeration. Example: ‘That's cap.’\n• **Fr** — short for 'for real'. Example: 'Fr?'\n• **Lowkey** — secretly, quietly, or soft. Example: 'I'm lowkey tired.'\n• **Highkey** — openly, obviously. Example: 'I highkey like this.'\n• **Bet** — agreement, 'okay', 'sure thing'. Example: 'You coming? — Bet.'\n• **Sus** — suspicious / suspicious person. Example: 'He's acting sus.'\n• **Drip** — great style / fashion. Example: 'Nice drip.'\n• **Stan** — obsessive fan. Example: 'I stan that artist.'\n• **Ate** / **Slay** — did an amazing job. Example: 'She ate that performance.'\n• **Yeet** — to throw something energetically, or an expression of excitement.\n• **Lit** — awesome, exciting, or drunk.\n• **Ghost** — to suddenly cut off contact without explanation.\n• **Simp** — someone who does too much for a person they like.\n• **Mid** — average, nothing special. Example: 'That movie was mid.'\n• **Based** — original, true, or having one's own mind.\n• **Cringe** — embarrassing, making you cringe.\n\nUsage tip: Slang changes fast — keep it light and don't overdo it!"
     },
-
-    // Greetings and small talk
     {
       keywords: ["hi", "hello", "hey", "yo", "hola", "good morning", "good afternoon", "good evening", "good night", "g'day", "howdy"],
       answer:
         "Hey there! ✧ Set to " + SUBJECT_LABELS[currentSubject] + " right now — what are we going over today? I can help with Maths, Science or English. Or type a topic you want to learn."
     },
-
-    // General knowledge common
     {
       keywords: ["time", "what time", "clock", "current time"],
       answer: () => {
@@ -1154,7 +1149,6 @@ const responses = {
     }
   ],
 
-  // English responses (sample)
   english: [
     {
       keywords: ["noun", "nouns"],
@@ -1206,7 +1200,6 @@ const responses = {
     }
   ],
 
-  // Science responses (sample)
   science: [
     {
       keywords: ["mixture", "solutions", "homogeneous", "heterogeneous"],
@@ -1259,68 +1252,72 @@ const responses = {
   ]
 };
 
-// Helper: find a response by matching keywords
-function findResponse(keywords, inputText) {
-  const lower = inputText.toLowerCase();
-  for (const kw of keywords) {
-    if (lower.includes(kw.toLowerCase())) {
-      return kw; // match found
+// Whole-word and plural-aware keyword matching
+function keywordPattern(keyword) {
+  const escaped = keyword
+    .toLowerCase()
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/\s+/g, "\\s+");
+
+  let body = escaped;
+  const lastWord = keyword.split(/\s+/).pop();
+
+  if (lastWord.length >= 3) {
+    if (/[^aeiou]y$/i.test(lastWord)) {
+      body = escaped.slice(0, -1) + "(?:y|ys|ies)";
+    } else if (/(s|x|z|ch|sh)$/i.test(lastWord)) {
+      body = escaped + "(?:es)?";
+    } else {
+      body = escaped + "s?";
     }
   }
+
+  return new RegExp("(?<![\\p{L}\\p{N}])" + body + "(?![\\p{L}\\p{N}])", "u");
+}
+
+function findResponse(keywords, inputText) {
+  const lower = inputText.toLowerCase();
+
+  for (const kw of keywords) {
+    if (keywordPattern(kw).test(lower)) {
+      return kw;
+    }
+  }
+
   return null;
 }
 
-// Main chatbot response function
 function getBotResponse(input) {
   const lower = input.toLowerCase().trim();
 
-  // 1. Try project knowledge
   for (const entry of projectKnowledge) {
     const match = findResponse(entry.keywords, lower);
-    if (match) {
-      return entry.answer;
-    }
+    if (match) return entry.answer;
   }
 
-  // 2. Try common knowledge
   for (const entry of commonKnowledge) {
     const match = findResponse(entry.keywords, lower);
     if (match) {
-      if (typeof entry.answer === "function") {
-        return entry.answer();
-      }
-      return entry.answer;
+      return typeof entry.answer === "function"
+        ? entry.answer()
+        : entry.answer;
     }
   }
 
-  // 3. Try subject-specific responses
   for (const [subject, rspList] of Object.entries(responses)) {
     for (const entry of rspList) {
       const match = findResponse(entry.keywords, lower);
       if (match) {
-        if (typeof entry === "object" && entry.question) {
-          // This is a structured response with question/answer
+        if (entry.question) {
           return entry.question + "\n\n" + entry.answer;
         }
-        return entry.answer;
+        return typeof entry.answer === "function"
+          ? entry.answer()
+          : entry.answer;
       }
     }
   }
 
-  // 4. Try subject-specific knowledge (maths, science, english)
-  // Check if any subject-specific entry matched
-  for (const [subject, rspList] of Object.entries(responses)) {
-    for (const entry of rspList) {
-      const match = findResponse(entry.keywords, lower);
-      if (match) {
-        if (typeof entry.answer === "string") {
-          return "[" + subject.toUpperCase() + "] " + entry.answer;
-        }
-      }
-    }
-  }
-
-  // 5. Fallback
   return "I'm not sure about that. You can ask me about Class IX Maths, Science, English, or try a quick fact like 'time', 'date', or 'percentage'.";
 }
 
@@ -1345,7 +1342,10 @@ function addMessage(text, isUser) {
 
   const content = document.createElement("div");
   content.className = "message-content";
-  content.innerHTML = "<p>" + text + "</p>";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  content.appendChild(paragraph);
 
   const small = document.createElement("small");
   small.textContent = isUser
@@ -1366,20 +1366,17 @@ function sendMessage() {
   addMessage(input, true);
   chatInput.value = "";
 
-  // Bot response (with slight delay)
   setTimeout(() => {
     const response = getBotResponse(input);
     addMessage(response, false);
   }, 500);
 }
 
-// Form submit
 chatForm?.addEventListener("submit", event => {
   event.preventDefault();
   sendMessage();
 });
 
-// Suggestion buttons
 document.querySelectorAll(".suggestion").forEach(btn => {
   btn.addEventListener("click", () => {
     const question = btn.dataset.question;
@@ -1389,31 +1386,24 @@ document.querySelectorAll(".suggestion").forEach(btn => {
 });
 
 // ----------------------------------
-// SUBJECT CARD + OPEN SUBJECT NAVIGATION
+// SUBJECT NAVIGATION
 // ----------------------------------
 
-// Dashboard subject cards → navigate to Subjects view
 document.querySelectorAll(".subject-card[data-subject]").forEach(card => {
-  card.addEventListener("click", () => {
-    openView("subjects");
-  });
+  card.addEventListener("click", () => openView("subjects"));
 });
 
-// Subjects view "Open subject" buttons → navigate to Assistant + pre-select subject
 document.querySelectorAll("[data-chat-subject]").forEach(btn => {
-  // Skip the chat subject selector buttons (already handled above)
   if (btn.classList.contains("chat-subject-button")) return;
 
   btn.addEventListener("click", () => {
     const subject = btn.dataset.chatSubject || "maths";
 
-    // Select the subject in the chat selector
     document.querySelectorAll(".chat-subject-button").forEach(b => {
       b.classList.toggle("active", b.dataset.chatSubject === subject);
     });
-    currentSubject = subject;
 
-    // Navigate to assistant view
+    currentSubject = subject;
     openView("assistant");
   });
 });
@@ -1436,23 +1426,13 @@ const quizQuestions = [
   },
   {
     question: "What is the value of √144?",
-    options: [
-      "10",
-      "11",
-      "12",
-      "14"
-    ],
+    options: ["10", "11", "12", "14"],
     correct: 2,
     explanation: "√144 = 12 because 12 × 12 = 144. 144 is a perfect square."
   },
   {
     question: "Which gas is released during photosynthesis?",
-    options: [
-      "Carbon dioxide",
-      "Oxygen",
-      "Nitrogen",
-      "Hydrogen"
-    ],
+    options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
     correct: 1,
     explanation: "During photosynthesis, plants take in carbon dioxide and water, and release oxygen as a by-product."
   }
@@ -1475,7 +1455,6 @@ function renderQuizQuestion() {
   const q = quizQuestions[quizIndex];
   quizAnswered = false;
 
-  // Update progress
   if (quizProgressEl) {
     const num = String(quizIndex + 1).padStart(2, "0");
     const total = String(quizQuestions.length).padStart(2, "0");
@@ -1487,14 +1466,11 @@ function renderQuizQuestion() {
     quizProgressBar.style.width = pct + "%";
   }
 
-  // Set question text
-  if (quizQuestionEl) {
-    quizQuestionEl.textContent = q.question;
-  }
+  if (quizQuestionEl) quizQuestionEl.textContent = q.question;
 
-  // Build options
   if (quizOptionsEl) {
     quizOptionsEl.innerHTML = "";
+
     q.options.forEach((opt, i) => {
       const btn = document.createElement("button");
       btn.className = "quiz-option";
@@ -1506,10 +1482,7 @@ function renderQuizQuestion() {
     });
   }
 
-  // Clear feedback
   if (quizFeedbackEl) quizFeedbackEl.textContent = "";
-
-  // Disable next button
   if (nextQuestionBtn) nextQuestionBtn.disabled = true;
 }
 
@@ -1520,26 +1493,23 @@ function handleQuizAnswer(selectedIndex) {
   const q = quizQuestions[quizIndex];
   const buttons = quizOptionsEl.querySelectorAll(".quiz-option");
 
-  // Disable all options
   buttons.forEach((btn, i) => {
     btn.disabled = true;
     if (i === q.correct) btn.classList.add("correct");
-    if (i === selectedIndex && selectedIndex !== q.correct) btn.classList.add("wrong");
+    if (i === selectedIndex && selectedIndex !== q.correct) {
+      btn.classList.add("wrong");
+    }
   });
 
-  // Score
   if (selectedIndex === q.correct) {
     quizScore++;
     if (quizFeedbackEl) {
       quizFeedbackEl.innerHTML = `<span style="color: var(--green); font-weight: 600;">✓ Correct!</span> ${q.explanation}`;
     }
-  } else {
-    if (quizFeedbackEl) {
-      quizFeedbackEl.innerHTML = `<span style="color: var(--red); font-weight: 600;">✗ Not quite.</span> ${q.explanation}`;
-    }
+  } else if (quizFeedbackEl) {
+    quizFeedbackEl.innerHTML = `<span style="color: var(--red); font-weight: 600;">✗ Not quite.</span> ${q.explanation}`;
   }
 
-  // Enable next button
   if (nextQuestionBtn) nextQuestionBtn.disabled = false;
 }
 
@@ -1547,16 +1517,13 @@ function nextQuizQuestion() {
   quizIndex++;
 
   if (quizIndex >= quizQuestions.length) {
-    // Quiz complete — show results
-    if (quizQuestionEl) {
-      quizQuestionEl.textContent = "Quiz complete!";
-    }
-    if (quizOptionsEl) {
-      quizOptionsEl.innerHTML = "";
-    }
+    if (quizQuestionEl) quizQuestionEl.textContent = "Quiz complete!";
+    if (quizOptionsEl) quizOptionsEl.innerHTML = "";
+
     if (quizFeedbackEl) {
       const pct = Math.round((quizScore / quizQuestions.length) * 100);
       let msg = "";
+
       if (pct === 100) msg = "Perfect score! 🌟";
       else if (pct >= 66) msg = "Great work! Keep it up.";
       else msg = "Good effort — review the topics and try again.";
@@ -1568,17 +1535,16 @@ function nextQuizQuestion() {
         </div>
       `;
     }
-    if (quizProgressBar) {
-      quizProgressBar.style.width = "100%";
-    }
-    if (quizProgressEl) {
-      quizProgressEl.textContent = "COMPLETE";
-    }
+
+    if (quizProgressBar) quizProgressBar.style.width = "100%";
+    if (quizProgressEl) quizProgressEl.textContent = "COMPLETE";
+
     if (nextQuestionBtn) {
       nextQuestionBtn.textContent = "Restart quiz ↻";
       nextQuestionBtn.disabled = false;
       nextQuestionBtn.onclick = restartQuiz;
     }
+
     return;
   }
 
@@ -1588,19 +1554,16 @@ function nextQuizQuestion() {
 function restartQuiz() {
   quizIndex = 0;
   quizScore = 0;
+
   if (nextQuestionBtn) {
     nextQuestionBtn.textContent = "Next question →";
     nextQuestionBtn.onclick = nextQuizQuestion;
   }
+
   renderQuizQuestion();
 }
 
-// Bind next button
-if (nextQuestionBtn) {
-  nextQuestionBtn.onclick = nextQuizQuestion;
-}
-
-// Initialize quiz
+if (nextQuestionBtn) nextQuestionBtn.onclick = nextQuizQuestion;
 renderQuizQuestion();
 
 // ----------------------------------
@@ -1609,7 +1572,6 @@ renderQuizQuestion();
 
 renderAuthUI();
 
-// Set initial subject selector
 document.querySelectorAll(".chat-subject-button").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".chat-subject-button").forEach(b => b.classList.remove("active"));
@@ -1618,10 +1580,8 @@ document.querySelectorAll(".chat-subject-button").forEach(btn => {
   });
 });
 
-// Set maths as active by default
-document.querySelector(".chat-subject-button[data-chat-subject='maths']").classList.add("active");
+document.querySelector(".chat-subject-button[data-chat-subject='maths']")?.classList.add("active");
 
-// Type a welcome message after a short delay
 setTimeout(() => {
   const welcome = "Hey there! ✧ Set to " + SUBJECT_LABELS[currentSubject] + " right now — what are we going over today? I can help with Maths, Science or English. Or type a topic you want to learn.";
   addMessage(welcome, false);
